@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pymongo
+motor
+python-dotenv
+pydantic
+requests
+deepface
+tensorflow
+tf-keras
+opencv-python
+email-validator
+web3

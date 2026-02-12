@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+dist/
+.DS_Store
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+backend/app/database.db
+backend/backend_error.log
+
+# Blockchain
+smart_contracts/cache/
+smart_contracts/artifacts/
+smart_contracts/typechain-types/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
