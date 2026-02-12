@@ -1,8 +1,10 @@
+```javascript
 import React, { useState } from 'react';
 import BiometricCapture from '../components/BiometricCapture';
 import VoiceCapture from '../components/VoiceCapture';
 import FingerprintCapture from '../components/FingerprintCapture';
 import { ShieldCheck, XCircle } from 'lucide-react';
+import { loginUser } from '../services/api';
 
 const Verify = () => {
     const [step, setStep] = useState(1); // 1: Face, 2: Voice, 3: Fingerprint, 4: Processing/Result
@@ -34,30 +36,18 @@ const Verify = () => {
 
     const verifyIdentity = async (payload) => {
         try {
-            // Using the login endpoint as a "Verify 1:N" proxy
-            // In a real app, /verify/kiosk endpoint might be better
-            const response = await fetch('http://localhost:8000/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    face: payload.face,
-                    voice: payload.voice,
-                    fingerprint: payload.fingerprint,
-                    name: "Verify Guest",
-                    email: "guest@verify.com"
-                })
+            const data = await loginUser({ 
+                face: payload.face,
+                voice: payload.voice,
+                fingerprint: payload.fingerprint,
+                name: "Verify Guest", 
+                email: "guest@verify.com" 
             });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                setResultData(data.user);
-            } else {
-                setErrorMsg(data.detail || "Verification failed");
-            }
+            
+            setResultData(data.user);
         } catch (err) {
             console.error(err);
-            setErrorMsg("Network or Server Error");
+            setErrorMsg(err.response?.data?.detail || "Verification failed");
         }
     };
 
